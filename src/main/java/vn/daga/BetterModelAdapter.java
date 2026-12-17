@@ -6,8 +6,10 @@ import org.bukkit.entity.LivingEntity;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -164,10 +166,14 @@ public final class BetterModelAdapter implements ModelAdapter {
     }
 
     /**
-     * Trạng thái hiển thị cho lệnh chẩn đoán (được Commands.java gọi).
+     * Trạng thái hiển thị cho lệnh chẩn đoán (Commands.java duyệt từng dòng để gửi cho người chơi).
      * Không đánh dấu @Override để tránh lỗi nếu interface ModelAdapter không khai báo hàm này.
      */
-    public String status() {
-        return "BetterModel đã nạp, đang gắn model cho " + trackers.size() + " gà";
+    public List<String> status() {
+        List<String> out = new ArrayList<>();
+        out.add("BetterModel: đã nạp (gắn bằng reflection)");
+        out.add("Đang gắn model cho " + trackers.size() + " gà");
+        if (!warned.isEmpty()) out.add("Có " + warned.size() + " cảnh báo trong log, kiểm tra console");
+        return out;
     }
 }

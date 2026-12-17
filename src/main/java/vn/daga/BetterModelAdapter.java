@@ -162,4 +162,12 @@ public final class BetterModelAdapter implements ModelAdapter {
         } catch (Throwable ignored) {
         }
     }
+
+    /**
+     * Trạng thái hiển thị cho lệnh chẩn đoán (được Commands.java gọi).
+     * Không đánh dấu @Override để tránh lỗi nếu interface ModelAdapter không khai báo hàm này.
+     */
+    public String status() {
+        return "BetterModel đã nạp, đang gắn model cho " + trackers.size() + " gà";
+    }
 }
